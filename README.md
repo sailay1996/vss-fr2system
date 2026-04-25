@@ -11,7 +11,7 @@ Together with any arb-file-read primitive that runs as SYSTEM (or anything that 
 
 ## Background
 
-This was extracted out of [**BlueHammer**](https://github.com/sailay1996/BlueHammer) — the Win Defender abuse research where we found that dropping an EICAR file under a watched path makes Defender create a Volume Shadow Copy as part of its remediation flow. We held a `RstrtMgr.dll` batch oplock on Defender's load path so Defender stays parked at the start of remediation, which in turn keeps the VSS alive for as long as we need.
+This was extracted out of [**BlueHammer**](https://github.com/Nightmare-Eclipse/BlueHammer) — the Win Defender abuse research where we found that dropping an EICAR file under a watched path makes Defender create a Volume Shadow Copy as part of its remediation flow. We held a `RstrtMgr.dll` batch oplock on Defender's load path so Defender stays parked at the start of remediation, which in turn keeps the VSS alive for as long as we need.
 
 Originally there was a Stage 2 cldflt freeze on top of that, but cldflt rejects non-OneDrive sync providers on Win11 24H2 (`CfRegisterSyncRoot` returns `0x80070057`). Just holding the Stage 1 oplock open turned out to be enough — Defender stays paused, VSS stays alive, no Cloud Files API at all.
 
