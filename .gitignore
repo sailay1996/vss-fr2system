@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build intermediate output
+obj/
+*.tlog
+*.idb
+*.ilk
+*.iobj
+*.ipdb
+*.pdb
+*.exp
+*.lib
+*.obj
+*.recipe
+*.log
+*.cache
+
+# Cygwin / bash junk
+bash.exe.stackdump
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
